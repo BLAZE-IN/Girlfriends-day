@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Girlfriend's Day! ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@600&display=swap');
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe1e6, #ffd6f5 80%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Quicksand', cursive;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 32px;
+      box-shadow: 0 6px 36px 0 #ffaddf55;
+      padding: 3rem 2.5rem;
+      margin-top: 60px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      max-width: 90vw;
+      animation: popin 1s cubic-bezier(.53, 1.56, .53, 1.19);
+    }
+    @keyframes popin {
+      0% {
+        transform: scale(0.75) rotate(-5deg);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff2973;
+      font-size: 2.8em;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px #ffabea66;
+    }
+    p {
+      font-size: 1.3em;
+      color: #672265;
+      margin: 1.5rem 0;
+    }
+    .button {
+      display: inline-block;
+      font-family: 'Quicksand', cursive;
+      font-size: 1.15em;
+      color: white;
+      background: linear-gradient(90deg, #ff5daf, #ff3e61);
+      border: none;
+      padding: 0.7em 2em;
+      border-radius: 30px;
+      box-shadow: 0 2px 12px #ffb7ea44;
+      transition: 0.2s all;
+      letter-spacing: 1px;
+      margin: 5px;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+    .button:hover {
+      background: linear-gradient(90deg, #ff3e61, #ff5daf);
+      box-shadow: 0 4px 24px #ffb7ea99;
+      transform: scale(1.08) rotate(-2deg);
+    }
+    .cute-hearts {
+      position: absolute;
+      top: -22px;
+      left: 45%;
+      transform: translateX(-50%);
+      z-index: 1;
+      font-size: 2.5em;
+      user-select: none;
+      pointer-events: none;
+      animation: float 2.2s infinite;
+    }
+    @keyframes float {
+      0% {
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        transform: translateX(-60%) scale(1.13);
+      }
+      100% {
+        transform: translateX(-50%) scale(1);
+      }
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      .card {
+        padding: 2rem 1.1rem;
+      }
+      h1 {
+        font-size: 2em;
+      }
+    }
+    /* Confetti hearts */
+    .heart {
+      position: fixed;
+      z-index: 10;
+      pointer-events: none;
+      font-size: 2em;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+
+    /* Glitter container */
+    .glitter-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 5;
+    }
+
+    /* Single glitter dot */
+    .glitter {
+      position: absolute;
+      background: radial-gradient(circle, #fff7ff 0%, #ff56a7 80%);
+      border-radius: 50%;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px #ff56a7);
+      animation-name: glitter-twinkle;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+      animation-timing-function: ease-in-out;
+    }
+
+    @keyframes glitter-twinkle {
+      0% {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.4) rotate(10deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="cute-hearts">💕💖💗</div>
+    <h1>Happy Girlfriend's Day!</h1>
+    <p>
+      To the most wonderful girl in my life,<br />
+      <span style="color: #e75480; font-size: 1.35em; font-family: 'Pacifico', cursive;">
+        You light up my world with love!<br />
+        I’m lucky to have you as my girlfriend.
+      </span>
+    </p>
+    <p>
+      <b>Here’s to many beautiful moments, giggles, and memories together!</b><br />
+      Love you lots! 🌷
+    </p>
+    <button class="button" onclick="openGallery()">
+      Send you all my love! 💌
+    </button>
+  </div>
+
+  <!-- Glitter container for sparkles -->
+  <div class="glitter-container" id="glitter-container"></div>
+
+  <script>
+    // Heart confetti animation (optional)
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💖', '💗', '💓', '💕', '💘', '💞'][Math.floor(Math.random() * 6)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = '-2em';
+      heart.style.fontSize = 1.4 + Math.random() * 2 + 'em';
+      heart.style.opacity = '0.85';
+      const duration = 4 + Math.random() * 2;
+      heart.animate(
+        [
+          { transform: `translateY(0) scale(1)`, opacity: 1 },
+          {
+            transform: `translateY(${window.innerHeight}px) scale(${1.2 + Math.random() * 0.8})`,
+            opacity: 0.75,
+          },
+        ],
+        {
+          duration: duration * 1000,
+          easing: 'cubic-bezier(.71,.3,.64,1.01)',
+          fill: 'forwards',
+        }
+      );
+      setTimeout(() => heart.remove(), duration * 1000);
+      document.body.appendChild(heart);
+    }
+
+    function heartConfetti() {
+      for (let i = 0; i < 22; ++i) {
+        setTimeout(createHeart, Math.random() * 1200);
+      }
+    }
+
+    // Opens memories.html gallery in new tab
+    function openGallery() {
+      heartConfetti();
+      setTimeout(() => {
+        window.open('memories.html', '_blank');
+      }, 950);
+      alert("Sending you all my love!\nHere's a shower of memories and music! (Unmute in the next tab!)");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(heartConfetti, 400);
+      initGlitters();
+    });
+
+    // Glitter Effect
+
+    function initGlitters() {
+      const container = document.getElementById('glitter-container');
+      const glitterCount = 30; // Number of glitter dots
+
+      for (let i = 0; i < glitterCount; i++) {
+        const glitter = document.createElement('div');
+        glitter.classList.add('glitter');
+        container.appendChild(glitter);
+
+        // Random size from 4px to 10px
+        const size = 4 + Math.random() * 6;
+        glitter.style.width = size + 'px';
+        glitter.style.height = size + 'px';
+
+        // Random position within viewport
+        glitter.style.top = Math.random() * 100 + 'vh';
+        glitter.style.left = Math.random() * 100 + 'vw';
+
+        // Random animation duration (1.5s to 3s)
+        glitter.style.animationDuration = 1.5 + Math.random() * 1.5 + 's';
+
+        // Random animation delay to stagger sparkle
+        glitter.style.animationDelay = Math.random() * 3 + 's';
+      }
+    }
+  </script>
+</body>
+</html>
